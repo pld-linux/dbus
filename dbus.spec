@@ -63,10 +63,10 @@ Requires(pre):	/usr/bin/getgid
 Requires(pre):	/usr/sbin/groupadd
 Requires(pre):	/usr/sbin/useradd
 Requires(post,preun,postun):	systemd-units >= 1:250.1
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	expat >= %{expat_version}
-%{?with_apparmor:Requires:	libapparmor >= 1:2.10}
-%{?with_selinux:Requires:	libselinux >= 2.0.86}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	expat%{?_isa} >= %{expat_version}
+%{?with_apparmor:Requires:	libapparmor%{?_isa} >= 1:2.10}
+%{?with_selinux:Requires:	libselinux%{?_isa} >= 2.0.86}
 Requires:	rc-scripts >= 0.4.3.0
 Requires:	systemd-units >= 1:250.1
 Provides:	group(messagebus)
@@ -93,7 +93,7 @@ i możliwość przesyłania komunikatów w ramach jednej sesji użytkownika.
 Summary:	D-BUS library
 Summary(pl.UTF-8):	Biblioteka D-BUS
 Group:		Libraries
-%{?with_systemd:Requires:	systemd-libs >= 32}
+%{?with_systemd:Requires:	systemd-libs%{?_isa} >= 32}
 Obsoletes:	dbus-dirs < 1.6.14
 
 %description libs
@@ -106,8 +106,8 @@ Biblioteka D-BUS.
 Summary:	Header files for D-BUS library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki D-BUS
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-%{?with_systemd:Requires:	systemd-devel >= 32}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+%{?with_systemd:Requires:	systemd-devel%{?_isa} >= 32}
 
 %description devel
 Header files for D-BUS library.
@@ -119,7 +119,7 @@ Pliki nagłówkowe biblioteki D-BUS.
 Summary:	Static D-BUS library
 Summary(pl.UTF-8):	Statyczna biblioteka D-BUS
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static D-BUS library.
@@ -145,7 +145,7 @@ Dokumentacja API D-BUS.
 Summary:	X11 session support for D-BUS
 Summary(pl.UTF-8):	Obsługa sesji X11 dla D-BUS
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 Obsoletes:	dbus-X11 < 0.62-2
 
 %description x11
@@ -304,8 +304,8 @@ fi
 %files libs
 %defattr(644,root,root,755)
 %doc AUTHORS CONTRIBUTING.md COPYING NEWS README doc/TODO
-%attr(755,root,root) %{_libdir}/libdbus-1.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libdbus-1.so.3
+%{_libdir}/libdbus-1.so.*.*.*
+%ghost %{_libdir}/libdbus-1.so.3
 %dir %{_datadir}/dbus-1
 %dir %{_datadir}/dbus-1/session.d
 %dir %{_datadir}/dbus-1/system.d
@@ -322,7 +322,7 @@ fi
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libdbus-1.so
+%{_libdir}/libdbus-1.so
 %dir %{_libdir}/dbus-1.0
 %{_libdir}/dbus-1.0/include
 %{_libdir}/cmake/DBus1
